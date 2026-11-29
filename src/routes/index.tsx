@@ -31,6 +31,19 @@ const roadmap = [
   { year: "2036", title: "Decision infrastructure", body: "Autonomous intelligence woven into public systems in India and around the world." },
 ];
 
+const moat = [
+  { k: "Outcome ledger", v: "Every recommendation is tracked against what actually happened — wait times, bed turnover, revenue leakage. Competitors start with a model; we start with proof." },
+  { k: "Network effect", v: "Each partner hospital adds anonymised, permissioned outcomes. The more hospitals join, the sharper every copilot gets — for all of them." },
+  { k: "Built for Indian wards", v: "Works in Hindi, Tamil, Marathi and more, on shift patterns, payer mixes and budgets that global tools ignore." },
+  { k: "Pay for results", v: "Pricing tied to measured improvement. If ER waits don't fall, you don't pay the performance fee." },
+];
+
+const offers = [
+  { who: "Private hospital chains", what: "Cut ER waits and bed idle time; pilot in one facility in 90 days." },
+  { who: "Insurers & TPAs", what: "Faster, auditable claim and pre-authorisation decisions." },
+  { who: "Diagnostic & clinic networks", what: "Smarter staffing and patient routing across branches." },
+];
+
 const agents = [
   { name: "Planner", line: "Decomposing goal: reduce ER wait times 30%" },
   { name: "Analyst", line: "Modelling 14 months of admission data…" },
@@ -47,6 +60,7 @@ function Index() {
           <a href="#mission" className="hover:text-foreground">Mission</a>
           <a href="#platform" className="hover:text-foreground">Platform</a>
           <a href="#sectors" className="hover:text-foreground">Sectors</a>
+          <a href="#why" className="hover:text-foreground">Why Noesyn</a>
           <a href="#roadmap" className="hover:text-foreground">Roadmap</a>
           <Link to="/demo" className="hover:text-foreground">Live demo</Link>
         </nav>
@@ -105,6 +119,32 @@ function Index() {
         </div>
       </section>
 
+      <section id="why" className="border-b border-border">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">For private operators</p>
+          <h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">Anyone can call a model. Only we can show <span className="text-primary">what worked</span>.</h2>
+          <p className="mt-4 max-w-2xl text-muted-foreground">Noesyn starts with India's private hospitals: AI agents that recommend staffing and patient-flow changes, then measure the real outcome. That outcome data is the moat — it compounds with every partner and cannot be copied.</p>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-2">
+            {moat.map((m) => (
+              <article key={m.k} className="bg-background p-8">
+                <h3 className="font-display text-2xl font-medium text-accent">{m.k}</h3>
+                <p className="mt-3 text-muted-foreground">{m.v}</p>
+              </article>
+            ))}
+          </div>
+          <h3 className="mt-16 font-display text-2xl font-bold">Who buys Noesyn</h3>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {offers.map((o) => (
+              <div key={o.who} className="rounded-md border border-border bg-card p-6">
+                <p className="font-medium">{o.who}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{o.what}</p>
+              </div>
+            ))}
+          </div>
+          <a href="#contact" className="mt-10 inline-block rounded-sm bg-primary px-6 py-3 font-medium text-primary-foreground">Book a 90-day pilot</a>
+        </div>
+      </section>
+
       <section id="platform" className="mx-auto max-w-6xl px-6 py-24">
         <h2 className="font-display text-4xl font-bold tracking-tight">One platform, four layers.</h2>
         <div className="mt-12 grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-2">
@@ -146,7 +186,7 @@ function Index() {
       <section id="contact" className="mx-auto max-w-6xl px-6 pb-24">
         <div className="rounded-md bg-primary p-12 text-primary-foreground">
           <h2 className="font-display text-4xl font-bold tracking-tight">Shape the next decade of decisions.</h2>
-          <p className="mt-4 max-w-xl">We're partnering with governments, hospitals and industry leaders in India and worldwide. Let's build it together.</p>
+          <p className="mt-4 max-w-xl">Private hospital chains, insurers and operators: start a 90-day outcome-measured pilot in one facility. Let's build it together.</p>
           <a href="mailto:hello@example.com" className="mt-8 inline-block rounded-sm bg-primary-foreground px-6 py-3 font-medium text-primary">hello@example.com</a>
         </div>
       </section>
