@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { deliberate } from "../lib/agents.functions";
 import { CoordinatorSim } from "../components/CoordinatorSim";
+import { useVoice, VOICE_LANGUAGES } from "../hooks/use-voice";
 
 export const Route = createFileRoute("/demo")({
   head: () => ({
@@ -28,8 +29,11 @@ const examples = [
 
 function Demo() {
   const [question, setQuestion] = useState("");
+  const [lang, setLang] = useState<string>("en-IN");
+  const langName = VOICE_LANGUAGES.find((l) => l.code === lang)?.name ?? "English";
+  const voice = useVoice(lang);
   const run = useServerFn(deliberate);
-  const m = useMutation({ mutationFn: (q: string) => run({ data: { question: q } }) });
+  const m = useMutation({ mutationFn: (q: string) => run({ data: { question: q, language: langName } }) });
   const result = m.data;
 
   return (
@@ -51,6 +55,23 @@ function Demo() {
           className="mt-8"
           onSubmit={(e) => { e.preventDefault(); if (question.trim().length >= 5) m.mutate(question); }}
         >
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <label htmlFor="lang" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Language</label>
+            <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)} className="rounded-md border border-input bg-card px-3 py-2 text-sm">
+              {VOICE_LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
+            </select>
+            {voice.canListen && (
+              <button
+                type="button"
+                onClick={() => (voice.listening ? voice.stopListening() : voice.listen(setQuestion))}
+                className="rounded-full border border-primary px-4 py-2 text-sm text-primary"
+              >
+                {voice.listening ? "● Listening… tap to stop" : "🎤 Speak your question"}
+              </button>
+            )}
+          </div>
+          {!voice.canListen && <p className="mb-3 text-xs text-muted-foreground">Voice typing works in Chrome or Edge. You can still type below.</p>}
+          {voice.error && <p className="mb-3 text-xs text-destructive">{voice.error}</p>}
           <label htmlFor="q" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Your decision</label>
           <textarea
             id="q"
@@ -98,6 +119,15 @@ function Demo() {
                 {result.risks.map((r) => <li key={r}>{r}</li>)}
               </ul>
               <p className="mt-4 font-mono text-xs">Human sign-off required before action.</p>
+              {voice.canSpeak && (
+                <button
+                  type="button"
+                  onClick={() => (voice.speaking ? voice.stopSpeaking() : voice.speak(`${result.decision} ${result.risks.join(". ")}`))}
+                  className="mt-4 rounded-sm border border-primary-foreground px-4 py-2 text-sm"
+                >
+                  {voice.speaking ? "Stop reading" : `🔊 Read aloud in ${langName}`}
+                </button>
+              )}
             </article>
           </section>
         )}

@@ -30,11 +30,11 @@ Produce exactly 5 steps in order, from these agents: Planner (breaks the goal do
 Each output is 2-4 concise sentences. Then give a final recommended decision (2-3 sentences), a confidence between 0 and 1, and 2-4 key risks. Keep a human-in-the-loop stance.
 Assume the setting may be India or any other country: account for local language, affordability, last-mile delivery and public-system constraints, and prefer solutions that can be proven locally and then scaled elsewhere.`;
 
-export async function runAgentMesh(question: string): Promise<Deliberation> {
+export async function runAgentMesh(question: string, language = "English"): Promise<Deliberation> {
   try {
     const res = await generateResponse({
       model: "openai/gpt-6.1-terra",
-      instructions,
+      instructions: `${instructions}\nWrite every agent output, the decision and the risks in ${language}, in simple everyday words suitable for being read aloud. Keep agent names in English.`,
       input: question,
       text: { format: { type: "json_schema", name: "deliberation", schema, strict: true } },
     });

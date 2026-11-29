@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 - Single-page vision site in src/routes/index.tsx; design tokens (dark, lime primary) live in src/styles.css — keep components on tokens.
 - AI calls go through @lovable.dev/ai-gateway in src/lib/agents.server.ts, model openai/gpt-6.1-terra (allowed by workspace retention policy).
+
+- Voice uses the browser Web Speech API (src/hooks/use-voice.ts), not the AI Gateway: workspace retention policy allows no speech/live/transcription models.
