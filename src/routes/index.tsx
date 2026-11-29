@@ -87,11 +87,8 @@ const moat = [
   },
 ];
 
-// Placeholder team until the owner supplies real names.
 const team = [
-  { initials: "VJ", name: "VJ", role: "Founder & CEO", bio: "Leads product, hospital partnerships and the India-first go-to-market." },
-  { initials: "CA", name: "Clinical advisor (joining)", role: "Medical operations", bio: "Hospital operations background; owns the safety guardrails and ethics committee process." },
-  { initials: "ML", name: "Engineering lead (hiring)", role: "AI & integrations", bio: "Builds the coordination agent, HIS integrations and NHCX claim messaging." },
+  { initials: "VJ", name: "VJ", role: "Founder", bio: "Building Noesyn to speed up hospital discharges in India, then worldwide." },
 ];
 
 const buyers = [
@@ -408,8 +405,8 @@ function Index() {
         <section id="team" className="border-y border-border bg-card">
           <div className="mx-auto max-w-6xl px-6 py-24">
             <p className="font-mono text-xs uppercase tracking-widest text-primary">Team</p>
-            <h2 className="mt-4 font-display text-4xl font-bold tracking-tight">Operators, clinicians and engineers.</h2>
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <h2 className="mt-4 font-display text-4xl font-bold tracking-tight">Founder-led.</h2>
+            <div className="mt-12 grid max-w-md gap-6">
               {team.map((m) => (
                 <article key={m.role} className="rounded-md border border-border bg-background p-7">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary font-display font-bold text-primary-foreground">{m.initials}</div>
