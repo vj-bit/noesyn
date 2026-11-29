@@ -10,7 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { pilotSite, pilotTimeline } from "@/lib/pilot";
+import { pilotTimeline } from "@/lib/pilot";
 import { CONTACT_HREF, CONTACT_IS_PLACEHOLDER, pilotStatus } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -422,9 +422,9 @@ function Index() {
         <section id="contact" className="mx-auto max-w-6xl px-6 pb-24">
           <div className="rounded-md bg-primary p-8 text-primary-foreground md:p-12">
             <p className="font-mono text-xs uppercase tracking-widest">For COOs, CMOs and heads of operations</p>
-            <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight">Bring one hospital. We’ll bring a protocol built to be judged.</h2>
+            <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight">Give us one facility. We’ll prove the turnaround before you commit.</h2>
             <p className="mt-4 max-w-2xl">
-              Built for a {pilotSite.beds.replace(" beds", "")} bed facility, at least six inpatient wards and 40 or more discharges a day—smaller nursing homes lack the discharge volume to measure a result. Agree the baseline, success threshold and conversion price before go-live.
+              Designed for acute care hospitals with 200–400+ operational beds, 6+ inpatient wards, and 40+ daily discharges—where coordination volume directly impacts capacity and ARPOB. We lock the baseline, pass criteria, and conversion economics upfront. If we don’t hit the 45-minute median reduction, you owe nothing.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a href={CONTACT_HREF} className="inline-flex items-center gap-2 rounded-sm bg-primary-foreground px-6 py-3 font-medium text-primary">
