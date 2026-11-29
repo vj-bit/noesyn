@@ -7,4 +7,7 @@
 - [x] Verify pilot rules and browser flows
 - [x] Homepage: discharge hero, TPA/NHCX, sample output, defensibility, team, pilot status, contact
 - [x] Demo: interactive coordinator simulation
-- [ ] Real team names (waiting on owner)
+- [x] Real founder name supplied by owner
+- [x] Fill and verify the Build 2036 submission template
+- [x] Record a downloadable coordinator demo video
+- [ ] Provide GitHub repository URL (requires an owner-connected GitHub repository)
