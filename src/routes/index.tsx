@@ -10,7 +10,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { pilotTimeline } from "@/lib/pilot";
+import { pilotSite, pilotTimeline } from "@/lib/pilot";
+import { CONTACT_HREF, CONTACT_IS_PLACEHOLDER, pilotStatus } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,13 +66,18 @@ const steps = [
 
 const moat = [
   {
+    icon: ClipboardCheck,
+    title: "Override learning",
+    body: "Every override carries a one-tap reason code. The system learns when not to nudge—per ward, per shift, per payer—knowledge that only exists inside live deployments.",
+  },
+  {
     icon: FileCheck2,
     title: "Recommendation → outcome rows",
     body: "Each accepted or overridden nudge is linked to what happened next: order-to-vacate time, bed-ready time, complaints and billing exceptions.",
   },
   {
     icon: Network,
-    title: "Counterfactuals, not anecdotes",
+    title: "Pilot design as evidence",
     body: "Randomized ward rollout and a 10–15% case holdout create permissioned comparison rows that ordinary workflow vendors do not capture.",
   },
   {
@@ -79,6 +85,13 @@ const moat = [
     title: "Benchmarks that compound",
     body: "Subject to contract and law, de-identified aggregated outcomes can power peer benchmarks and better recommendations across partner hospitals.",
   },
+];
+
+// Placeholder team until the owner supplies real names.
+const team = [
+  { initials: "VJ", name: "VJ", role: "Founder & CEO", bio: "Leads product, hospital partnerships and the India-first go-to-market." },
+  { initials: "CA", name: "Clinical advisor (joining)", role: "Medical operations", bio: "Hospital operations background; owns the safety guardrails and ethics committee process." },
+  { initials: "ML", name: "Engineering lead (hiring)", role: "AI & integrations", bio: "Builds the coordination agent, HIS integrations and NHCX claim messaging." },
 ];
 
 const buyers = [
@@ -109,7 +122,8 @@ function Index() {
         <nav className="hidden items-center gap-6 font-mono text-xs uppercase tracking-widest text-muted-foreground md:flex">
           <a href="#how" className="hover:text-foreground">How it works</a>
           <Link to="/pilot" className="hover:text-foreground">90-day pilot</Link>
-          <a href="#moat" className="hover:text-foreground">Data moat</a>
+          <a href="#moat" className="hover:text-foreground">Why defensible</a>
+          <a href="#team" className="hover:text-foreground">Team</a>
           <a href="#mission" className="hover:text-foreground">Mission</a>
           <Link to="/demo" className="hover:text-foreground">Live demo</Link>
         </nav>
@@ -126,17 +140,17 @@ function Index() {
                 Hospital discharge coordination · India → the world
               </p>
               <h1 className="mt-6 max-w-3xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl">
-                A delayed discharge is a bed your hospital <span className="text-primary">already owns.</span>
+                Hospital beds that turn over hours faster. <span className="text-primary">Every recommendation tracked to its real-world result.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                Noesyn coordinates the administrative steps after a physician orders discharge—nudging billing, TPA follow-up and housekeeping—so patients leave sooner and beds return to service faster.
+                Noesyn coordinates the administrative steps after a physician orders discharge—nudging billing, the cashless/TPA desk and housekeeping—so patients leave sooner and beds return to service faster.
               </p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link to="/pilot" className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 font-medium text-primary-foreground">
                   See the 90-day pilot <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link to="/demo" className="rounded-sm border border-border px-6 py-3 font-medium hover:bg-card">
-                  Try the live agents
+                  Try the coordinator simulation
                 </Link>
               </div>
               <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
@@ -243,6 +257,11 @@ function Index() {
                 </article>
               ))}
             </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3 rounded-md border border-border bg-background p-5">
+              <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Pilot status</span>
+              <span className={`rounded-full px-3 py-1 text-xs font-medium ${pilotStatus.inProgress ? "bg-primary text-primary-foreground" : "border border-border"}`}>{pilotStatus.inProgress ? "In progress" : pilotStatus.state}</span>
+              <span className="text-sm text-muted-foreground">The protocol summary moves here under “In progress” once a hospital signs on.</span>
+            </div>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
               <div className="rounded-md border border-border bg-background p-6">
                 <p className="font-mono text-xs uppercase tracking-widest text-primary">Early stop rule</p>
@@ -256,15 +275,86 @@ function Index() {
           </div>
         </section>
 
+        <section id="tpa" className="border-y border-border bg-card">
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-24 md:grid-cols-[1fr_1.1fr] md:items-center">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-primary">Indian payer reality</p>
+              <h2 className="mt-4 font-display text-4xl font-bold tracking-tight">The TPA settlement cycle is where discharges stall.</h2>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                In Indian private hospitals, cashless patients often wait hours for Third-Party Administrator final approval after the physician has signed off. Noesyn is designed around the cashless desk: filing final-approval requests early, escalating open queries, and capturing every delay reason.
+              </p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                The integration path targets the National Health Claims Exchange (NHCX) for standardised claim messaging, with scheduled exports and desk taps as the fallback for legacy systems.
+              </p>
+            </div>
+            <ul className="grid gap-px overflow-hidden rounded-md border border-border bg-border">
+              {[
+                ["Pre-authorisation status", "Visible to the coordinator before discharge is ordered"],
+                ["Final-approval request", "Nudged to file while the bill is still closing"],
+                ["Open TPA queries", "Timed and escalated, with the insurer’s typical response time"],
+                ["Delay attribution", "Hospital-side vs payer-side minutes, measured separately"],
+              ].map(([t, d]) => (
+                <li key={t} className="bg-background p-5">
+                  <p className="font-medium">{t}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="sample" className="mx-auto max-w-6xl px-6 py-24">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-primary">Sample output</p>
+              <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight">What a coordinator sees after a discharge order.</h2>
+            </div>
+            <Link to="/demo" className="inline-flex shrink-0 items-center gap-2 font-medium text-primary">
+              Try the interactive console <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <figure className="mt-10 overflow-hidden rounded-md border border-border bg-card shadow-2xl">
+            <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+              <span className="h-2.5 w-2.5 rounded-full bg-muted" /><span className="h-2.5 w-2.5 rounded-full bg-muted" /><span className="h-2.5 w-2.5 rounded-full bg-muted" />
+              <span className="ml-3 font-mono text-xs text-muted-foreground">noesyn · coordinator console · EP-4821 · Ward 3B</span>
+            </div>
+            <div className="grid gap-px bg-border md:grid-cols-[1.4fr_1fr]">
+              <ol className="space-y-3 bg-background p-6 text-sm">
+                {[
+                  ["10:21", "Billing desk", "Start interim bill now", "Accepted"],
+                  ["10:24", "Cashless / TPA desk", "File final approval via NHCX", "Accepted"],
+                  ["11:05", "Cashless / TPA desk", "Escalate room-rent query", "Overridden · already called"],
+                  ["11:40", "Housekeeping", "Pre-alert Bed 3B-12", "Accepted"],
+                ].map(([t, o, a, st]) => (
+                  <li key={t} className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-start gap-3 rounded-sm border border-border p-3">
+                    <span className="font-mono text-xs text-muted-foreground">{t}</span>
+                    <span className="min-w-0"><span className="block font-mono text-[10px] uppercase tracking-widest text-accent">{o}</span>{a}</span>
+                    <span className={`rounded-sm px-2 py-1 text-xs ${st === "Accepted" ? "bg-primary text-primary-foreground" : "border border-border text-muted-foreground"}`}>{(st ?? "").split(" ·")[0]}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="bg-background p-6">
+                <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Episode outcome row</p>
+                <dl className="mt-4 space-y-3 text-sm">
+                  {[["Order → vacated", "2h 05m"], ["Ward baseline (shadow)", "3h 40m"], ["Nudges accepted", "3 of 4"], ["Override reason", "Already called TPA"], ["Payer-side delay", "48 min"]].map(([k, v]) => (
+                    <div key={k} className="flex justify-between gap-4 border-b border-border pb-2"><dt className="text-muted-foreground">{k}</dt><dd className="font-mono">{v}</dd></div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+            <figcaption className="border-t border-border px-6 py-3 text-xs text-muted-foreground">Illustrative screen with simulated data—not a measured result.</figcaption>
+          </figure>
+        </section>
+
         <section id="moat" className="mx-auto max-w-6xl px-6 py-24">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">The moat we’re building</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Why we’re defensible</p>
           <h2 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight md:text-5xl">
             Not another workflow. A growing record of <span className="text-primary">what actually worked.</span>
           </h2>
           <p className="mt-5 max-w-2xl text-muted-foreground">
             Foundation models are available to everyone. Noesyn’s defensible asset is intended to be permissioned, outcome-verified discharge data with credible comparisons.
           </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {moat.map((item) => (
               <article key={item.title} className="rounded-md border border-border bg-card p-7">
                 <item.icon className="h-6 w-6 text-primary" />
@@ -309,7 +399,25 @@ function Index() {
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 Carry the proven discharge playbook to hospitals in other countries, adapted to local law, language, payer rules and budgets. India is the proving ground, not the boundary.
               </p>
+              <p className="mt-6 text-sm text-muted-foreground"><span className="font-mono text-xs uppercase tracking-widest text-accent">Later:</span> other hospital operations, insurers and TPAs, then public health systems, energy grids, transit and agriculture—only after the discharge wedge is proven.</p>
               <Globe2 className="mt-8 h-8 w-8 text-primary" />
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="border-y border-border bg-card">
+          <div className="mx-auto max-w-6xl px-6 py-24">
+            <p className="font-mono text-xs uppercase tracking-widest text-primary">Team</p>
+            <h2 className="mt-4 font-display text-4xl font-bold tracking-tight">Operators, clinicians and engineers.</h2>
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {team.map((m) => (
+                <article key={m.role} className="rounded-md border border-border bg-background p-7">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary font-display font-bold text-primary-foreground">{m.initials}</div>
+                  <h3 className="mt-5 font-display text-xl font-medium">{m.name}</h3>
+                  <p className="font-mono text-xs uppercase tracking-widest text-accent">{m.role}</p>
+                  <p className="mt-3 text-sm text-muted-foreground">{m.bio}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -319,16 +427,17 @@ function Index() {
             <p className="font-mono text-xs uppercase tracking-widest">For COOs, CMOs and heads of operations</p>
             <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight">Bring one hospital. We’ll bring a protocol built to be judged.</h2>
             <p className="mt-4 max-w-2xl">
-              Start with a 200–400 bed facility, at least six inpatient wards and 40 or more discharges a day. Agree the baseline, success threshold and conversion price before go-live.
+              Built for a {pilotSite.beds.replace(" beds", "")} bed facility, at least six inpatient wards and 40 or more discharges a day—smaller nursing homes lack the discharge volume to measure a result. Agree the baseline, success threshold and conversion price before go-live.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a href="mailto:hello@example.com" className="inline-flex items-center gap-2 rounded-sm bg-primary-foreground px-6 py-3 font-medium text-primary">
-                Discuss a pilot <ArrowRight className="h-4 w-4" />
+              <a href={CONTACT_HREF} className="inline-flex items-center gap-2 rounded-sm bg-primary-foreground px-6 py-3 font-medium text-primary">
+                Book a pilot conversation <ArrowRight className="h-4 w-4" />
               </a>
               <Link to="/pilot" className="rounded-sm border border-primary-foreground/40 px-6 py-3 font-medium">
                 Review the protocol
               </Link>
             </div>
+            {CONTACT_IS_PLACEHOLDER && <p className="mt-4 font-mono text-xs opacity-70">Contact address coming soon.</p>}
           </div>
         </section>
       </main>

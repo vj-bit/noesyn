@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { deliberate } from "../lib/agents.functions";
+import { CoordinatorSim } from "../components/CoordinatorSim";
 
 export const Route = createFileRoute("/demo")({
   head: () => ({
@@ -41,7 +42,10 @@ function Demo() {
         </nav>
       </header>
       <main className="mx-auto max-w-4xl px-6 pb-24">
-        <h1 className="mt-8 font-display text-4xl font-bold tracking-tight md:text-5xl">Give the agents a hospital decision.</h1>
+        <h1 className="mt-8 font-display text-4xl font-bold tracking-tight md:text-5xl">Run a discharge as the coordinator.</h1>
+        <p className="mt-4 text-muted-foreground">A physician has ordered discharge for a cashless patient. Accept or override each nudge and watch the estimated minutes saved.</p>
+        <div className="mt-8"><CoordinatorSim /></div>
+        <h2 className="mt-20 font-display text-3xl font-bold tracking-tight">Or give the agents a hospital decision.</h2>
         <p className="mt-4 text-muted-foreground">Five agents — Planner, Analyst, Domain Copilot, Critic and Synthesizer — reason through discharge coordination, staffing and patient flow together.</p>
         <form
           className="mt-8"
