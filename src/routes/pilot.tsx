@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, ShieldAlert, ShieldCheck, StopCircle } from "lucide-react";
+import { ArrowLeft, Check, ShieldAlert, ShieldCheck, StopCircle } from "lucide-react";
 
 import {
   controlDesign,
@@ -224,18 +224,6 @@ function Pilot() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 pb-24">
-          <div className="rounded-md bg-primary p-8 text-primary-foreground md:p-12">
-            <p className="font-mono text-xs uppercase tracking-widest">Next step</p>
-            <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight">Find the champion. Tailor the protocol. Measure the baseline.</h2>
-            <p className="mt-4 max-w-2xl">
-              Shortlist 5–10 target hospitals and secure a COO, CMO or head-of-operations champion at two or three. Take this protocol, tailored to each hospital, into the first meeting.
-            </p>
-            <a href="mailto:hello@example.com" className="mt-8 inline-flex items-center gap-2 rounded-sm bg-primary-foreground px-6 py-3 font-medium text-primary">
-              Discuss a hospital pilot <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-        </section>
       </main>
 
       <footer className="border-t border-border py-8 text-center font-mono text-xs text-muted-foreground">
