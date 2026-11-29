@@ -32,3 +32,4 @@ use the editor.
 - AI calls go through @lovable.dev/ai-gateway in src/lib/agents.server.ts, model openai/gpt-6.1-terra (allowed by workspace retention policy).
 
 - Voice uses the browser Web Speech API (src/hooks/use-voice.ts), not the AI Gateway: workspace retention policy allows no speech/live/transcription models.
+- Demo video page at /video plays the coordinator recording from a Lovable asset pointer; why: the deck links to a stable site URL instead of a raw asset file.
