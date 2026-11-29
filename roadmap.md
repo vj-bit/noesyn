@@ -10,4 +10,4 @@
 - [x] Real founder name supplied by owner
 - [x] Fill and verify the Build 2036 submission template
 - [x] Record a downloadable coordinator demo video
-- [ ] Provide GitHub repository URL (requires an owner-connected GitHub repository)
+- [x] Add the GitHub repository link to the submission deck
