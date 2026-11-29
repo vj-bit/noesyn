@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Single-page vision site in src/routes/index.tsx; design tokens (dark, lime primary) live in src/styles.css — keep components on tokens.
+- AI calls go through @lovable.dev/ai-gateway in src/lib/agents.server.ts, model openai/gpt-6.1-terra (allowed by workspace retention policy).
