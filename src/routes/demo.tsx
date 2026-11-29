@@ -7,10 +7,10 @@ import { deliberate } from "../lib/agents.functions";
 export const Route = createFileRoute("/demo")({
   head: () => ({
     meta: [
-      { title: "Live Agent Demo — Noesyn" },
-      { name: "description", content: "Watch a team of AI agents plan, analyse, critique and decide on any question you give them." },
-      { property: "og:title", content: "Live Agent Demo — Noesyn" },
-      { property: "og:description", content: "A live multi-agent reasoning engine you can try." },
+      { title: "Live Hospital Operations Agent Demo — Noesyn" },
+      { name: "description", content: "Watch AI agents plan, analyse and critique hospital discharge and operational decisions." },
+      { property: "og:title", content: "Live Hospital Operations Agent Demo — Noesyn" },
+      { property: "og:description", content: "Try a live multi-agent reasoning engine on a hospital discharge decision." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,10 +19,10 @@ export const Route = createFileRoute("/demo")({
 });
 
 const examples = [
-  "Should Bengaluru convert two downtown car lanes into a bus and bike corridor?",
-  "How should a district hospital in Uttar Pradesh cut emergency room wait times by 30%?",
-  "Should a mid-size factory in Tamil Nadu invest in on-site solar and battery storage this year?",
-  "How should a coastal city in Indonesia plan its flood defences for 2035?",
+  "How should a 300-bed private hospital cut median discharge-order-to-bed-vacated time by 45 minutes without increasing readmissions?",
+  "Which discharge coordination nudges should six inpatient wards receive first?",
+  "How should a hospital reduce TPA-related discharge delays while keeping billing disputes flat?",
+  "How should a coordinator sequence billing, TPA follow-up and housekeeping after a physician orders discharge?",
 ];
 
 function Demo() {
@@ -35,11 +35,14 @@ function Demo() {
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="mx-auto flex max-w-4xl items-center justify-between px-6 py-6">
         <Link to="/" className="font-display text-xl font-bold tracking-tight">NOESYN<span className="text-primary">.</span></Link>
-        <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Live agent mesh</span>
+        <nav className="flex items-center gap-5 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <Link to="/pilot" className="hover:text-foreground">Pilot protocol</Link>
+          <span className="hidden sm:inline">Live agent mesh</span>
+        </nav>
       </header>
       <main className="mx-auto max-w-4xl px-6 pb-24">
-        <h1 className="mt-8 font-display text-4xl font-bold tracking-tight md:text-5xl">Give the agents a decision.</h1>
-        <p className="mt-4 text-muted-foreground">Five agents — Planner, Analyst, Domain Copilot, Critic and Synthesizer — reason through it together.</p>
+        <h1 className="mt-8 font-display text-4xl font-bold tracking-tight md:text-5xl">Give the agents a hospital decision.</h1>
+        <p className="mt-4 text-muted-foreground">Five agents — Planner, Analyst, Domain Copilot, Critic and Synthesizer — reason through discharge coordination, staffing and patient flow together.</p>
         <form
           className="mt-8"
           onSubmit={(e) => { e.preventDefault(); if (question.trim().length >= 5) m.mutate(question); }}
@@ -51,7 +54,7 @@ function Demo() {
             onChange={(e) => setQuestion(e.target.value)}
             rows={3}
             maxLength={1000}
-            placeholder="e.g. Should our school district adopt a four-day week?"
+            placeholder="e.g. How can our hospital reduce discharge delays without increasing readmissions?"
             className="mt-2 w-full rounded-md border border-input bg-card p-4 outline-hidden focus:ring-2 focus:ring-ring"
           />
           <div className="mt-3 flex flex-wrap gap-2">
