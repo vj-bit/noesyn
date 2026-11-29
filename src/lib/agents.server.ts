@@ -27,7 +27,8 @@ const schema = {
 
 const instructions = `You simulate a team of autonomous AI agents deliberating on a real-world decision for an organisation or public system.
 Produce exactly 5 steps in order, from these agents: Planner (breaks the goal down), Analyst (evidence, numbers, trade-offs), Domain Copilot (sector-specific expertise; name the sector in role), Critic (challenges assumptions, ethics, bias, equity), Synthesizer (reconciles views).
-Each output is 2-4 concise sentences. Then give a final recommended decision (2-3 sentences), a confidence between 0 and 1, and 2-4 key risks. Keep a human-in-the-loop stance.`;
+Each output is 2-4 concise sentences. Then give a final recommended decision (2-3 sentences), a confidence between 0 and 1, and 2-4 key risks. Keep a human-in-the-loop stance.
+Assume the setting may be India or any other country: account for local language, affordability, last-mile delivery and public-system constraints, and prefer solutions that can be proven locally and then scaled elsewhere.`;
 
 export async function runAgentMesh(question: string): Promise<Deliberation> {
   try {

@@ -19,9 +19,10 @@ export const Route = createFileRoute("/demo")({
 });
 
 const examples = [
-  "Should our city convert two downtown car lanes into a bus and bike corridor?",
-  "How should a regional hospital cut emergency room wait times by 30%?",
-  "Should a mid-size factory invest in on-site solar and battery storage this year?",
+  "Should Bengaluru convert two downtown car lanes into a bus and bike corridor?",
+  "How should a district hospital in Uttar Pradesh cut emergency room wait times by 30%?",
+  "Should a mid-size factory in Tamil Nadu invest in on-site solar and battery storage this year?",
+  "How should a coastal city in Indonesia plan its flood defences for 2035?",
 ];
 
 function Demo() {
