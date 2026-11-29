@@ -11,3 +11,4 @@
 - [x] Fill and verify the Build 2036 submission template
 - [x] Record a downloadable coordinator demo video
 - [x] Add the GitHub repository link to the submission deck
+- [x] Show the GitHub repository link on the site

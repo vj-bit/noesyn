@@ -13,6 +13,7 @@ import {
   secondaryMetrics,
   successThresholds,
 } from "@/lib/pilot";
+import { REPO_LABEL, REPO_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/pilot")({
   head: () => ({
@@ -228,6 +229,14 @@ function Pilot() {
 
       <footer className="border-t border-border py-8 text-center font-mono text-xs text-muted-foreground">
         © 2026 Noesyn. Pilot targets are hypotheses, not achieved results.
+        <a
+          href={REPO_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-3 block text-primary underline-offset-4 hover:underline"
+        >
+          Source: {REPO_LABEL}
+        </a>
       </footer>
     </div>
   );
