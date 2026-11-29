@@ -88,7 +88,7 @@ const moat = [
 ];
 
 const team = [
-  { initials: "VJ", name: "VJ", role: "Founder", bio: "Building Noesyn to speed up hospital discharges in India, then worldwide." },
+  { initials: "VJ", name: "VJ", role: "Founder", bio: "Building Noesyn to speed up hospital discharges in India." },
 ];
 
 const buyers = [
